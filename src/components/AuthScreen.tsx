@@ -32,19 +32,19 @@ export default function AuthScreen({ onSignIn, onSignUp }: AuthScreenProps) {
   };
 
   return (
-    <div className="h-screen w-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      <div className="relative bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md mx-4">
-        <div className="flex flex-col items-center mb-6">
+    <div className="flex min-h-[100dvh] w-full items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
+      <div className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
+        <div className="mb-6 flex flex-col items-center">
           <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center mb-3 shadow-lg">
             <Map size={32} className="text-white" />
           </div>
-          <h1 className="text-xl font-bold text-slate-800 text-center">
+          <h1 className="text-center text-xl font-bold text-slate-800 sm:text-2xl">
             Vulpax Coğrafi Haritalar
           </h1>
-          <p className="text-xs text-slate-500 mt-1">Çalışma Uygulaması</p>
+          <p className="mt-1 text-xs text-slate-500">Çalışma Uygulaması</p>
         </div>
 
-        <div className="flex gap-1 p-1 bg-slate-100 rounded-lg mb-5">
+        <div className="mb-5 flex gap-1 rounded-lg bg-slate-100 p-1">
           <button
             onClick={() => setMode("signin")}
             className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-md text-xs font-semibold transition-all ${
@@ -85,7 +85,7 @@ export default function AuthScreen({ onSignIn, onSignUp }: AuthScreenProps) {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ornek@email.com"
                 required
-                className="w-full pl-10 pr-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-transparent"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-transparent focus:outline-none focus:ring-2 focus:ring-slate-700"
               />
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function AuthScreen({ onSignIn, onSignUp }: AuthScreenProps) {
                 placeholder="••••••••"
                 required
                 minLength={6}
-                className="w-full pl-10 pr-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-700 focus:border-transparent"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-transparent focus:outline-none focus:ring-2 focus:ring-slate-700"
               />
             </div>
           </div>
@@ -120,7 +120,7 @@ export default function AuthScreen({ onSignIn, onSignUp }: AuthScreenProps) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 bg-slate-800 text-white rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors disabled:bg-slate-300 flex items-center justify-center gap-2"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-slate-800 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-700 disabled:bg-slate-300"
           >
             {loading
               ? "Yükleniyor..."
@@ -130,7 +130,7 @@ export default function AuthScreen({ onSignIn, onSignUp }: AuthScreenProps) {
           </button>
         </form>
 
-        <p className="text-[10px] text-slate-400 text-center mt-4">
+        <p className="mt-4 text-center text-[10px] text-slate-400">
           {mode === "signin"
             ? "Hesabınız yok mu? Kayıt Ol sekmesine geçin."
             : "6 haneli minimum şifre ile hesap oluşturun."}

@@ -40,6 +40,7 @@ type LayerPanelProps = {
   onDrawLayerChange: (id: string) => void;
   userEmail: string | null;
   onSignOut: () => void;
+  onCloseMobilePanel?: () => void;
 };
 
 export default function LayerPanel({
@@ -55,27 +56,39 @@ export default function LayerPanel({
   onDrawLayerChange,
   userEmail,
   onSignOut,
+  onCloseMobilePanel,
 }: LayerPanelProps) {
   const [openCategoryId, setOpenCategoryId] = useState<string | null>("transport");
 
   return (
-    <div className="h-full overflow-y-auto bg-white border-r border-slate-200 panel-scroll flex flex-col">
+    <div className="flex h-full min-h-0 flex-col overflow-y-auto bg-white panel-scroll md:border-r md:border-slate-200">
       {/* Header */}
       <div className="px-4 py-3 bg-gradient-to-r from-slate-800 to-slate-700">
-        <div className="flex items-center justify-between">
+        <div className="flex items-start justify-between gap-3">
           <div>
             <h1 className="text-white font-bold text-sm tracking-tight">
               Vulpax Coğrafi Haritalar
             </h1>
             <p className="text-slate-400 text-[10px] mt-0.5">Çalışma Uygulaması</p>
           </div>
-          <button
-            onClick={onSignOut}
-            className="text-slate-400 hover:text-white transition-colors"
-            title="Çıkış Yap"
-          >
-            <LogOut size={16} />
-          </button>
+          <div className="flex items-center gap-2">
+            {onCloseMobilePanel && (
+              <button
+                onClick={onCloseMobilePanel}
+                className="md:hidden text-slate-300 hover:text-white transition-colors text-xs font-semibold"
+                title="Kapat"
+              >
+                Kapat
+              </button>
+            )}
+            <button
+              onClick={onSignOut}
+              className="text-slate-400 hover:text-white transition-colors"
+              title="Çıkış Yap"
+            >
+              <LogOut size={16} />
+            </button>
+          </div>
         </div>
         {userEmail && (
           <p className="text-slate-500 text-[10px] mt-1.5 truncate">{userEmail}</p>
@@ -86,7 +99,7 @@ export default function LayerPanel({
       <div className="p-2 border-b border-slate-100">
         <button
           onClick={onToggleCityLabels}
-          className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg transition-all ${
+          className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg transition-all ${
             cityLabelsVisible
               ? "bg-emerald-50 border border-emerald-200"
               : "bg-slate-50 border border-slate-200"
@@ -160,7 +173,7 @@ export default function LayerPanel({
           }`}
         >
           <EyeOff size={14} />
-          {silentMode ? "İsimler Gizli" : "İsimleri Gizle"}
+          {silentMode ? "Noktaların İsimleri Gizli" : "Noktaların İsimlerini Göster / Gizle"}
         </button>
       </div>
 
@@ -215,7 +228,7 @@ export default function LayerPanel({
                             e.preventDefault();
                             onToggleLayer(layer.id);
                           }}
-                          className="mt-0.5 flex-shrink-0 w-9 h-5 rounded-full transition-colors relative"
+                                    className="mt-0.5 flex-shrink-0 w-9 h-5 rounded-full transition-colors relative"
                           style={{
                             backgroundColor: isEnabled ? layer.color : "#cbd5e1",
                           }}
@@ -253,8 +266,8 @@ export default function LayerPanel({
       </div>
 
       {/* Footer */}
-      <div className="px-4 py-2 border-t border-slate-200">
-        <p className="text-[10px] text-slate-400">
+      <div className="px-4 py-2 border-t border-slate-200 pb-[calc(env(safe-area-inset-bottom)+0.5rem)]">
+        <p className="text-[10px] text-slate-400 leading-relaxed">
           Aktif: {activeLayers.size} | Toplam: {layerCategories.reduce((acc, c) => acc + c.layers.length, 0)} katman
         </p>
       </div>

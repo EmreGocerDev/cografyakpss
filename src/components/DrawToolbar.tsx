@@ -1,6 +1,6 @@
-import { MapPin, Hexagon, Spline, X, Check, Undo2 } from "lucide-react";
+import { MapPin, Hexagon, Spline, MousePointer2, X, Check, Undo2 } from "lucide-react";
 
-export type DrawTool = "none" | "marker" | "polygon" | "polyline";
+export type DrawTool = "none" | "select" | "marker" | "polygon" | "polyline";
 
 type DrawToolbarProps = {
   activeTool: DrawTool;
@@ -13,6 +13,7 @@ type DrawToolbarProps = {
 };
 
 const tools: { id: DrawTool; label: string; icon: typeof MapPin; color: string }[] = [
+  { id: "select", label: "Seçim", icon: MousePointer2, color: "#0f172a" },
   { id: "marker", label: "Marker", icon: MapPin, color: "#dc2626" },
   { id: "polygon", label: "Bölge Seç", icon: Hexagon, color: "#16a34a" },
   { id: "polyline", label: "Hat Çiz", icon: Spline, color: "#2563eb" },
@@ -28,7 +29,7 @@ export default function DrawToolbar({
   onUndo,
 }: DrawToolbarProps) {
   return (
-    <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[500] flex items-center gap-1 bg-white/95 backdrop-blur-sm rounded-xl shadow-lg border border-slate-200 p-1.5">
+    <div className="absolute top-16 left-3 right-3 z-[500] flex max-w-[calc(100vw-1.5rem)] flex-wrap items-center gap-1 bg-white/95 backdrop-blur-sm rounded-xl shadow-lg border border-slate-200 p-1.5 md:top-4 md:left-1/2 md:right-auto md:max-w-none md:-translate-x-1/2">
       {tools.map((tool) => {
         const Icon = tool.icon;
         const isActive = activeTool === tool.id;
@@ -36,7 +37,7 @@ export default function DrawToolbar({
           <button
             key={tool.id}
             onClick={() => onToolChange(isActive ? "none" : tool.id)}
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`flex min-w-0 items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
               isActive
                 ? "text-white shadow-sm"
                 : "text-slate-600 hover:bg-slate-100"
@@ -52,8 +53,8 @@ export default function DrawToolbar({
       {/* Drawing controls */}
       {isDrawing && (activeTool === "polygon" || activeTool === "polyline") && (
         <>
-          <div className="w-px h-6 bg-slate-200 mx-1" />
-          <span className="text-xs text-slate-500 font-medium px-1">
+          <div className="hidden h-6 w-px bg-slate-200 mx-1 md:block" />
+          <span className="w-full text-center text-xs text-slate-500 font-medium px-1 md:w-auto md:text-left">
             {drawPointCount} nokta
           </span>
           <button

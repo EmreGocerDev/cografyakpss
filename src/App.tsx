@@ -19,6 +19,7 @@ export default function App() {
   const [silentMode, setSilentMode] = useState(false);
   const [quizActive, setQuizActive] = useState(false);
   const [cityLabelsVisible, setCityLabelsVisible] = useState(true);
+  const [mobilePanelOpen, setMobilePanelOpen] = useState(false);
 
   // Drawing state
   const [drawTool, setDrawTool] = useState<DrawTool>("none");
@@ -78,10 +79,39 @@ export default function App() {
     });
   };
 
+  const closeMobilePanel = () => setMobilePanelOpen(false);
+
   return (
-    <div className="h-screen w-screen flex overflow-hidden bg-slate-50">
+    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-slate-50 md:flex-row">
+      {/* Mobile header */}
+      <div className="absolute top-3 left-3 right-3 z-[680] flex items-center justify-between gap-2 md:hidden">
+        <button
+          onClick={() => setMobilePanelOpen(true)}
+          className="inline-flex items-center justify-center rounded-xl bg-slate-900 text-white px-3 py-2 text-xs font-semibold shadow-lg"
+        >
+          Menü
+        </button>
+        <div className="rounded-xl bg-white/95 backdrop-blur-sm border border-slate-200 px-3 py-2 shadow-lg">
+          <p className="text-[10px] font-bold text-slate-700 uppercase tracking-wide">Vulpax Haritalar</p>
+        </div>
+      </div>
+
+      {/* Backdrop */}
+      {mobilePanelOpen && (
+        <button
+          type="button"
+          aria-label="Menüyü kapat"
+          onClick={closeMobilePanel}
+          className="fixed inset-0 z-[690] bg-slate-900/40 backdrop-blur-[1px] md:hidden"
+        />
+      )}
+
       {/* Left Panel */}
-      <div className="w-80 flex-shrink-0 h-full">
+      <aside
+        className={`fixed inset-y-0 left-0 z-[700] w-80 max-w-[86vw] transform border-r border-slate-200 bg-white shadow-2xl transition-transform duration-300 md:static md:z-auto md:w-80 md:max-w-none md:translate-x-0 md:shadow-none ${
+          mobilePanelOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+        }`}
+      >
         <LayerPanel
           activeLayers={activeLayers}
           onToggleLayer={toggleLayer}
@@ -95,11 +125,12 @@ export default function App() {
           onDrawLayerChange={setDrawLayerId}
           userEmail={session.user.email || null}
           onSignOut={signOut}
+          onCloseMobilePanel={closeMobilePanel}
         />
-      </div>
+      </aside>
 
       {/* Map */}
-      <div className="flex-1 relative">
+      <div className="relative min-h-0 flex-1 overflow-hidden md:min-w-0">
         <MapView mapType={mapType}>
           <CityLabelsLayer visible={cityLabelsVisible} />
           <DrawingLayer
@@ -135,11 +166,17 @@ export default function App() {
         )}
 
         {/* Drawing mode indicator */}
-        {drawTool !== "none" && !quizActive && (
+        {drawTool !== "none" && drawTool !== "select" && !quizActive && (
           <div className="absolute top-20 left-1/2 -translate-x-1/2 z-[400] bg-slate-900/90 text-white px-3 py-1.5 rounded-lg text-xs font-medium">
             {drawTool === "marker" && "Haritada bir noktaya tıklayın (Marker)"}
             {drawTool === "polygon" && "Bölge için noktaları tıklayın, sonra Bitir'e basın"}
             {drawTool === "polyline" && "Hat için noktaları tıklayın, sonra Bitir'e basın"}
+          </div>
+        )}
+
+        {drawTool === "select" && !quizActive && (
+          <div className="absolute top-20 left-1/2 -translate-x-1/2 z-[400] bg-slate-900/90 text-white px-3 py-1.5 rounded-lg text-xs font-medium">
+            Seçim modu aktif: çizim kapalı, öğeleri sadece inceleyebilirsiniz.
           </div>
         )}
 

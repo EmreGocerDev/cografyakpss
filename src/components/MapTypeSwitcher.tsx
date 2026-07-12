@@ -14,7 +14,7 @@ const mapTypes: { id: MapType; label: string; icon: typeof Map }[] = [
 
 export default function MapTypeSwitcher({ mapType, onMapTypeChange }: MapTypeSwitcherProps) {
   return (
-    <div className="absolute top-4 right-4 z-[500] bg-white/95 backdrop-blur-sm rounded-xl shadow-lg border border-slate-200 p-1 flex gap-0.5">
+    <div className="absolute top-[7.25rem] left-3 right-3 z-[500] flex max-w-[calc(100vw-1.5rem)] gap-0.5 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-lg backdrop-blur-sm md:top-4 md:left-auto md:right-4 md:max-w-none">
       {mapTypes.map((type) => {
         const Icon = type.icon;
         const isActive = mapType === type.id;
@@ -22,7 +22,7 @@ export default function MapTypeSwitcher({ mapType, onMapTypeChange }: MapTypeSwi
           <button
             key={type.id}
             onClick={() => onMapTypeChange(type.id)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+            className={`flex flex-1 items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all md:flex-initial ${
               isActive
                 ? "bg-slate-800 text-white shadow-sm"
                 : "text-slate-600 hover:bg-slate-100"

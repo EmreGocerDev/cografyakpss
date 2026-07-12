@@ -19,6 +19,7 @@ export default function App() {
   const [silentMode, setSilentMode] = useState(false);
   const [quizActive, setQuizActive] = useState(false);
   const [cityLabelsVisible, setCityLabelsVisible] = useState(true);
+  const [desktopPanelOpen, setDesktopPanelOpen] = useState(true);
   const [mobilePanelOpen, setMobilePanelOpen] = useState(false);
 
   // Drawing state
@@ -80,6 +81,7 @@ export default function App() {
   };
 
   const closeMobilePanel = () => setMobilePanelOpen(false);
+  const toggleDesktopPanel = () => setDesktopPanelOpen((prev) => !prev);
 
   return (
     <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-slate-50 md:flex-row">
@@ -108,9 +110,9 @@ export default function App() {
 
       {/* Left Panel */}
       <aside
-        className={`fixed inset-y-0 left-0 z-[700] w-80 max-w-[86vw] transform border-r border-slate-200 bg-white shadow-2xl transition-transform duration-300 md:static md:z-auto md:w-80 md:max-w-none md:translate-x-0 md:shadow-none ${
+        className={`fixed inset-y-0 left-0 z-[700] w-80 max-w-[86vw] transform border-r border-slate-200 bg-white shadow-2xl transition-transform duration-300 md:static md:z-auto md:shrink-0 md:max-w-none md:overflow-hidden md:shadow-none md:transition-[width] md:duration-300 ${
           mobilePanelOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
-        }`}
+        } ${desktopPanelOpen ? "md:w-80" : "md:w-0 md:border-r-0"}`}
       >
         <LayerPanel
           activeLayers={activeLayers}
@@ -131,6 +133,13 @@ export default function App() {
 
       {/* Map */}
       <div className="relative min-h-0 flex-1 overflow-hidden md:min-w-0">
+        <button
+          onClick={toggleDesktopPanel}
+          className="absolute left-3 top-3 z-[660] hidden rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white shadow-lg md:inline-flex"
+        >
+          {desktopPanelOpen ? "Yan Paneli Kapat" : "Yan Paneli Aç"}
+        </button>
+
         <MapView mapType={mapType}>
           <CityLabelsLayer visible={cityLabelsVisible} />
           <DrawingLayer
